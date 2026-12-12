@@ -7,3 +7,11 @@ compatibility_flags = ["nodejs_compat"]
 binding = "DB"
 database_name = "open-salon-db"
 database_id = "local"
+
+# Serve the built frontend (vite build -> dist) from the same Worker.
+# /api/* and the API docs go to the Worker; everything else is the SPA.
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*", "/llms.txt"]
